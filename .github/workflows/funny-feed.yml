@@ -1,0 +1,29 @@
+# Copy this file to <public feed repo>/.github/workflows/funny-feed.yml
+# together with update-feed.mjs (put it at tools/update-feed.mjs).
+name: Refresh funny videos feed
+on:
+  schedule:
+    - cron: '17 4 * * *'   # daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Grow feed.json
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node tools/update-feed.mjs feed.json
+      - name: Commit if changed
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add feed.json
+          git diff --cached --quiet || (git commit -m "Refresh funny videos feed" && git push)
