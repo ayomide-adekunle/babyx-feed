@@ -78,7 +78,11 @@ for (let i = 0; i < all.length; i += 50) {
       seconds(v.contentDetails?.duration) <= MAX_SECONDS &&
       !BLOCKED_CHANNELS.has(v.snippet.channelId) &&
       Number(v.statistics?.viewCount ?? 0) >= MIN_VIEWS;
-    if (ok) kept.set(v.id, { id: v.id, title: v.snippet.title, channel: v.snippet.channelTitle });
+    if (ok) {
+      // Shorts are portrait; the app uses a tall player for them.
+      const short = seconds(v.contentDetails?.duration) <= 60 || /#shorts?\b/i.test(v.snippet.title);
+      kept.set(v.id, { id: v.id, title: v.snippet.title, channel: v.snippet.channelTitle, ...(short && { short: true }) });
+    }
   }
 }
 
