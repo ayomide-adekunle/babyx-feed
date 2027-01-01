@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabyX: Baby Photo Journal</title>
+<meta name="description" content="A free, private photo journal for parents. Every photo stamped with their age. Pregnancy diary, voice notes and videos. For iPhone and Android.">
+<link rel="icon" href="icon.png">
+
+<!-- Link previews (WhatsApp, Facebook, iMessage). Keep these as full web addresses. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="BabyX: Baby Photo Journal">
+<meta property="og:description" content="Free and private. Every photo stamped with their age. For iPhone and Android.">
+<meta property="og:image" content="https://ayomide-adekunle.github.io/babyx-feed/og.jpg">
+<meta property="og:url" content="https://ayomide-adekunle.github.io/babyx-feed/">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root { color-scheme: light dark; --ink:#2b2540; --muted:#6b6785; --brand:#7f55e0; --deep:#3a1590; --lilac:#ede0ff; --bg:#faf7ff; --card:#fff; --gold:#f9c74f; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#efeaff; --muted:#a8a2c4; --brand:#b79bf5; --bg:#17131f; --card:#211b2e; --lilac:#2a2140; } }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin:0; font:17px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .hero { background:linear-gradient(160deg,#c9a9ff 0%,#7f55e0 60%,#3a1590 100%); color:#fff; text-align:center; padding:44px 20px 56px; }
+  .hero img.icon { width:104px; height:104px; border-radius:24px; box-shadow:0 10px 30px rgba(20,3,58,.45); background:#fff; }
+  h1 { font-size:2.2rem; line-height:1.1; margin:18px 0 8px; font-weight:800; }
+  .tag { font-size:1.2rem; margin:0 auto 22px; max-width:22em; color:#f6eeff; }
+  .chips { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:0 0 26px; }
+  .chip { border:2px solid var(--gold); color:#fff; background:rgba(255,255,255,.14); border-radius:999px; padding:6px 16px; font-weight:800; font-size:.95rem; letter-spacing:.02em; }
+  .chip b { color:var(--gold); }
+  .buttons { display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .store { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; width:260px; background:#000; color:#fff; text-decoration:none; border-radius:12px; padding:9px 18px; border:1px solid #a6a6a6; }
+  .store small { font-size:.72rem; opacity:.9; letter-spacing:.02em; }
+  .store span { font-size:1.35rem; font-weight:700; line-height:1.15; }
+  .store.primary { outline:3px solid var(--gold); outline-offset:3px; }
+  main { max-width:760px; margin:0 auto; padding:34px 20px 60px; }
+  h2 { font-size:1.3rem; margin:0 0 12px; }
+  ul.points { list-style:none; padding:0; margin:0 0 30px; display:grid; gap:12px; }
+  ul.points li { background:var(--card); border-radius:16px; padding:14px 18px; box-shadow:0 1px 3px rgba(60,30,120,.08); }
+  ul.points b { color:var(--brand); }
+  .shots { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 14px; scroll-snap-type:x mandatory; margin:0 -20px; padding-left:20px; padding-right:20px; }
+  .shots img { height:420px; width:auto; border-radius:22px; box-shadow:0 6px 18px rgba(60,30,120,.2); scroll-snap-align:center; flex:0 0 auto; }
+  .note { color:var(--muted); font-size:.92rem; }
+  footer { text-align:center; color:var(--muted); font-size:.9rem; padding:0 20px 40px; }
+  footer a { color:var(--brand); margin:0 8px; }
+  @media (min-width:700px) { .buttons { flex-direction:row; justify-content:center; } .shots img { height:520px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="icon" src="icon.png" alt="BabyX app icon">
+  <h1>BabyX</h1>
+  <p class="tag">Snap now, see the age later.<br>A photo journal for parents.</p>
+  <div class="chips"><span class="chip">100% <b>FREE</b></span><span class="chip">100% <b>SECURE</b></span></div>
+
+  <div class="buttons" id="buttons">
+    <!-- To use the official badge artwork instead, replace the text inside each link with the official image from Apple and Google, unaltered. -->
+    <a class="store" id="ios" href="https://apps.apple.com/us/app/babyx-baby-photo-journal/id6475174351"><small>Download on the</small><span>App Store</span></a>
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.babyX.app"><small>Get it on</small><span>Google Play</span></a>
+  </div>
+</header>
+
+<main>
+  <h2>What BabyX does</h2>
+  <ul class="points">
+    <li><b>Every photo knows their age.</b> Take a photo, and BabyX stamps it with their exact age, so you can jump to "3 months" or "1 year".</li>
+    <li><b>Start from the pregnancy.</b> A bump diary, your scans and your check-up notes, all in one private place. (A personal diary, not a medical app.)</li>
+    <li><b>Keep how they sounded.</b> Add a voice note to any photo.</li>
+    <li><b>Turn a year into a film.</b> Pick photos, pick a song, done. Their age is on every photo.</li>
+    <li><b>Private and free.</b> No account. Your photos stay on your phone and in your own Google Drive if you turn on backup.</li>
+  </ul>
+
+  <div class="shots" aria-label="Screenshots">
+    <img src="shot-age.jpg" alt="Every photo shows how old your baby was" loading="lazy">
+    <img src="shot-voice.jpg" alt="Add a voice note to a photo" loading="lazy">
+    <img src="shot-video.jpg" alt="Make a video from your photos" loading="lazy">
+  </div>
+  <p class="note">Sample pictures in the screenshots are AI-generated.</p>
+</main>
+
+<footer>
+  <a href="privacy.html">Privacy policy</a> · <a href="support.html">Help and support</a>
+</footer>
+
+<noscript><p style="text-align:center">Use the buttons above to get BabyX.</p></noscript>
+
+<script>
+// No analytics and no cookies. This only (1) puts the right store first and (2) tags the store link so
+// App Store Connect / Play Console can show where installs came from.
+//   ?src=yt   where the person came from (yt, tt, ig, fb, wa, wa-ads)
+//   &c=c04    which video (optional)
+(function () {
+  var APPLE_PT = '';   // optional: provider token from App Store Connect > App Analytics > Campaign links (the "pt=" number)
+  var p = new URLSearchParams(location.search);
+  var src = (p.get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+  var c = (p.get('c') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+  var tag = [src, c].filter(Boolean).join('_');
+  var ios = document.getElementById('ios'), android = document.getElementById('android');
+  if (tag) {
+    if (APPLE_PT) ios.href += '?pt=' + encodeURIComponent(APPLE_PT) + '&ct=' + encodeURIComponent(tag) + '&mt=8';
+    android.href += '&referrer=' + encodeURIComponent('utm_source=' + (src || 'link') + '&utm_campaign=' + (c || 'none'));
+  }
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var box = document.getElementById('buttons');
+  if (isIOS) { box.insertBefore(ios, box.firstChild); ios.classList.add('primary'); }
+  else if (isAndroid) { box.insertBefore(android, box.firstChild); android.classList.add('primary'); }
+})();
+</script>
+</body>
+</html>
