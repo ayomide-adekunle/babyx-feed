@@ -29,10 +29,9 @@
   .chip { border:2px solid var(--gold); color:#fff; background:rgba(255,255,255,.14); border-radius:999px; padding:6px 16px; font-weight:800; font-size:.95rem; letter-spacing:.02em; }
   .chip b { color:var(--gold); }
   .buttons { display:flex; flex-direction:column; gap:12px; align-items:center; }
-  .store { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; width:260px; background:#000; color:#fff; text-decoration:none; border-radius:12px; padding:9px 18px; border:1px solid #a6a6a6; }
-  .store small { font-size:.72rem; opacity:.9; letter-spacing:.02em; }
-  .store span { font-size:1.35rem; font-weight:700; line-height:1.15; }
-  .store.primary { outline:3px solid var(--gold); outline-offset:3px; }
+  .store { display:block; line-height:0; border-radius:10px; }
+  .store img { height:58px; width:auto; display:block; border-radius:10px; border:1px solid #a6a6a6; }
+  .store.primary { outline:3px solid var(--gold); outline-offset:4px; }
   main { max-width:760px; margin:0 auto; padding:34px 20px 60px; }
   h2 { font-size:1.3rem; margin:0 0 12px; }
   ul.points { list-style:none; padding:0; margin:0 0 30px; display:grid; gap:12px; }
@@ -55,9 +54,8 @@
   <div class="chips"><span class="chip">100% <b>FREE</b></span><span class="chip">100% <b>SECURE</b></span></div>
 
   <div class="buttons" id="buttons">
-    <!-- To use the official badge artwork instead, replace the text inside each link with the official image from Apple and Google, unaltered. -->
-    <a class="store" id="ios" href="https://apps.apple.com/us/app/babyx-baby-photo-journal/id6475174351"><small>Download on the</small><span>App Store</span></a>
-    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.babyX.app"><small>Get it on</small><span>Google Play</span></a>
+    <a class="store" id="ios" href="https://apps.apple.com/us/app/babyx-baby-photo-journal/id6475174351"><img src="badge-appstore.png" alt="Download on the App Store" width="192" height="58"></a>
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.babyX.app"><img src="badge-googleplay.png" alt="Get it on Google Play" width="185" height="58"></a>
   </div>
 </header>
 
